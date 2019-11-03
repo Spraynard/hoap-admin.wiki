@@ -110,8 +110,28 @@ This database entity tracks the many-to-many relationship between a **Participan
 | participant_id | *foreign key* | Y | - |
 | program_id | *foreign key* | Y | - |
 
-## Donations
+## Donation
 
+**Relationships**:  
+The database requires a **Donation** to have one associated **Donor**
+
+| Attribute Name | Data Type | Required? | Validations | Notes |
+| --- | --- | --- | --- | --- |
+| donation_type | pre-defined list (enum) | Y | - | may be: one_time, recurring |
+| in_kind | yes/no | Y | - | default 'false' |
+| amount | decimal | Y | - | |
+
+## Donor
+
+**Relationships**:  
+The database allows a **Donor** to have zero or more **Donation** records
+
+| Attribute Name | Data Type | Required? | Validations | Notes |
+| --- | --- | --- | --- | -- |
+| first_name | string (255 characters) | Y | - | |
+| last_name | string (255 characters) | Y | - | |
+| email | string (255 characters) | Y | - | |
+| phone | string (255 characters) | Y | - | |
 
 
 
