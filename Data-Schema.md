@@ -2,16 +2,11 @@
 
 The database can store these entities and the attributes associated with them. Required fields and other notes are also noted.
 
-## Program
-
-| Attribute Name | Data Type | Required? | Validations |
-| --- | --- | --- | --- |
-| name | string (255 characters) | Y | - |
-
 ## Participant
 
 **Relationships**:  
-The database allows a participant to have zero or more **Child** records
+The database allows a **Participant** to have zero or more **Child** records
+The database allows a **Participant** to be associated with zero or more **Programs**
 
 | Attribute Name | Data Type | Required? | Validations | Notes |
 | --- | --- | --- | --- | --- |
@@ -42,6 +37,9 @@ The database allows a participant to have zero or more **Child** records
 
 ## Child
 
+**Relationships**:  
+The database requires a child to have one associated **Participant**
+
 | Attribute Name | Data Type | Required? | Validations | Notes |
 | --- | --- | --- | --- | --- |
 | participant_id | *foreign key* | Y | - | Ties **Child** record to a **Participant** record |
@@ -64,6 +62,9 @@ The database allows a participant to have zero or more **Child** records
 
 ## Volunteer
 
+**Relationships**:  
+The database allows a **Volunteer** to have zero or more **Time Entry** records
+
 | Attribute Name | Data Type | Required? | Validations | Notes |
 | --- | --- | --- | --- | -- |
 | firstName | string (255 characters) | Y | - | |
@@ -75,6 +76,43 @@ The database allows a participant to have zero or more **Child** records
 |start_date| date | N | - | |
 |active| yes/no | Y | - | default 'false' |
 |backgroundCheck| yes/no | Y | - | default 'false' |
+| ethnicity | pre-defined list (enum) | Y | - | may be: White, Hispanic, Black, Asian or Pacific Islander, Native American or Alaskan Native, Other (default) |
+|receiveMarketingMail| yes/no | Y | - | If volunteer would like to get promotional emails (default 'true') |
+
+## Time Entry
+
+**Relationships**:  
+The database requires a **Time Entry** to have one associated **Volunteer**
+
+| Attribute Name | Data Type | Required? | Validations | Notes |
+| --- | --- | --- | --- | -- |
+| volunteer_id | *foreign key* | Y | - | Ties a **Time Entry** to a **Volunteer** |
+| date | date | Y | - | |
+| duration_hours | decimal | Y | - | |
+| description | string (255 characters) | Y | - | Description of volunteer service |
+
+## Program
+
+**Relationships**:  
+The database allows **Programs** to be associated with zero or more **Participants**
+
+| Attribute Name | Data Type | Required? | Validations |
+| --- | --- | --- | --- |
+| name | string (255 characters) | Y | - |
+
+## Participant-Program
+
+**Relationships**:  
+This database entity tracks the many-to-many relationship between a **Participants** and **Programs**
+
+| Attribute Name | Data Type | Required? | Validations |
+| --- | --- | --- | --- |
+| participant_id | *foreign key* | Y | - |
+| program_id | *foreign key* | Y | - |
+
+## Donations
+
+
 
 
 
