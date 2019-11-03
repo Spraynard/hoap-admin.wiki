@@ -79,10 +79,9 @@ The database allows a **Volunteer** to have zero or more **Time Entry** records
 | city | string (255 characters) | N | - | |
 | state | string (255 characters) | N | - | |
 | zip | string (255 characters) | N | - | | |
-
-|start_date| date | N | - | |
-|active| yes/no | Y | - | default 'false' |
-|background_check| yes/no | Y | - | default 'false' |
+| start_date | date | N | - | |
+| active | yes/no | Y | - | default 'false' |
+| background_check | yes/no | Y | - | default 'false' |
 | ethnicity | pre-defined list (enum) | Y | - | may be: White, Hispanic, Black, Asian or Pacific Islander, Native American or Alaskan Native, Other (default) |
 | ok_to_text | yes/no | Y | - | If volunteer would like to get promotional emails (default 'true') |
 
@@ -117,17 +116,6 @@ This database entity tracks the many-to-many relationship between a **Participan
 | participant_id | *foreign key* | Y | - |
 | program_id | *foreign key* | Y | - |
 
-## Donation
-
-**Relationships**:  
-The database requires a **Donation** to have one associated **Donor**
-
-| Attribute Name | Data Type | Required? | Validations | Notes |
-| --- | --- | --- | --- | --- |
-| donation_type | pre-defined list (enum) | Y | - | may be: one_time, recurring |
-| in_kind | yes/no | Y | - | default 'false' |
-| amount | decimal | Y | - | |
-
 ## Donor
 
 **Relationships**:  
@@ -139,9 +127,28 @@ The database allows a **Donor** to have zero or more **Donation** records
 | last_name | string (255 characters) | Y | - | |
 | email | string (255 characters) | Y | - | |
 | phone | string (255 characters) | Y | - | |
+| county | string (255 characters) | N | - | |
+| line_1 | string (255 characters) | N | - | |
+| line_2 | string (255 characters) | N | - | |
+| city | string (255 characters) | N | - | |
+| state | string (255 characters) | N | - | |
+| zip | string (255 characters) | N | - | | |
 
 
 
 
 
+
+
+
+## Donation
+
+**Relationships**:  
+The database requires a **Donation** to have one associated **Donor**
+
+| Attribute Name | Data Type | Required? | Validations | Notes |
+| --- | --- | --- | --- | --- |
+| donation_type | pre-defined list (enum) | Y | - | may be: one_time, recurring |
+| in_kind | yes/no | Y | - | default 'false' |
+| amount | decimal | Y | - | |
 
