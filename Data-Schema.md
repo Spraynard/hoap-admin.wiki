@@ -67,17 +67,24 @@ The database allows a **Volunteer** to have zero or more **Time Entry** records
 
 | Attribute Name | Data Type | Required? | Validations | Notes |
 | --- | --- | --- | --- | -- |
-| firstName | string (255 characters) | Y | - | |
-| lastName | string (255 characters) | Y | - | |
+| first_name | string (255 characters) | Y | - | |
+| last_name | string (255 characters) | Y | - | |
 | dob | date | Y | - | |
-| gender | pre-defined list (enum) | Y | - | may be: Male, Female, Other (default) |
+| gender | pre-defined list (enum) | Y | - | may be: male, female, other, unknown (default) |
 | email | string (255 characters) | Y | - | |
 | phone | string (255 characters) | Y | - | |
+| county | string (255 characters) | N | - | |
+| line_1 | string (255 characters) | N | - | |
+| line_2 | string (255 characters) | N | - | |
+| city | string (255 characters) | N | - | |
+| state | string (255 characters) | N | - | |
+| zip | string (255 characters) | N | - | | |
+
 |start_date| date | N | - | |
 |active| yes/no | Y | - | default 'false' |
-|backgroundCheck| yes/no | Y | - | default 'false' |
+|background_check| yes/no | Y | - | default 'false' |
 | ethnicity | pre-defined list (enum) | Y | - | may be: White, Hispanic, Black, Asian or Pacific Islander, Native American or Alaskan Native, Other (default) |
-|receiveMarketingMail| yes/no | Y | - | If volunteer would like to get promotional emails (default 'true') |
+| ok_to_text | yes/no | Y | - | If volunteer would like to get promotional emails (default 'true') |
 
 ## Time Entry
 
